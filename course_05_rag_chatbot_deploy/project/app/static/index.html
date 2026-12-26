@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Churn Support RAG</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="mark">R</div>
+          <div>
+            <p class="eyebrow">Churn Support RAG</p>
+            <h1>Retention assistant</h1>
+          </div>
+        </div>
+        <div class="status-row">
+          <a class="docs-link" href="/docs">API docs</a>
+          <div id="healthBadge" class="badge">Checking</div>
+        </div>
+      </header>
+
+      <section class="summary-bar" aria-label="System summary">
+        <div>
+          <span>Vector store</span>
+          <strong>Qdrant</strong>
+        </div>
+        <div>
+          <span>Generator</span>
+          <strong>Groq OSS</strong>
+        </div>
+        <div>
+          <span>Monitoring</span>
+          <strong>LangSmith</strong>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="RAG chatbot">
+        <div class="chat-panel">
+          <div class="chat-header">
+            <div>
+              <h2>Ask the policy assistant</h2>
+              <p>Answers are grounded in retrieved support documents.</p>
+            </div>
+            <button id="indexButton" class="secondary" type="button">Index docs</button>
+          </div>
+
+          <div id="messages" class="messages" aria-live="polite">
+            <article class="message assistant">
+              <div class="avatar">AI</div>
+              <div class="bubble">
+                Ready. Ask about retention policy, discount rules, support workflow, or product FAQ.
+              </div>
+            </article>
+          </div>
+
+          <form id="chatForm" class="composer">
+            <div class="suggestions" aria-label="Example questions">
+              <button type="button" data-question="What can we offer a high-risk customer with 18 months tenure?">
+                High-risk offer
+              </button>
+              <button type="button" data-question="When should the support agent escalate a retention case?">
+                Escalation
+              </button>
+              <button type="button" data-question="Which discount offers are expired or not allowed?">
+                Discount rules
+              </button>
+            </div>
+            <textarea
+              id="questionInput"
+              name="question"
+              rows="3"
+              placeholder="What can we offer a high-risk customer with 18 months tenure?"
+              required
+            ></textarea>
+            <div class="composer-actions">
+              <button id="sendButton" type="submit">Ask</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="side-panel" aria-label="Sources">
+          <div class="side-header">
+            <div>
+              <p class="eyebrow">Retrieved Evidence</p>
+              <h2>Sources</h2>
+            </div>
+            <span id="sourceCount">0</span>
+          </div>
+          <div id="sources" class="sources">
+            <div class="empty-state">
+              <div class="mini-mark">Q</div>
+              <p>No sources yet.</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
